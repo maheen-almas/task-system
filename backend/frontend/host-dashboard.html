@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Host Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+    <h2>Host Dashboard</h2>
+
+    <!-- Section 1: Host Info -->
+    <div class="message-box">
+        Your Host ID: <span id="hostIdDisplay"></span>
+    </div>
+
+    <!-- Section 2: Worker Requests -->
+    <h3>Worker Requests</h3>
+    <table id="requestsTable">
+        <!-- Filled dynamically by host.js -->
+    </table>
+
+    <!-- Section 3: Assign Tasks -->
+    <h3>Assign Task to Worker</h3>
+    <form id="assignForm">
+        <label for="workerSelect">Select Worker:</label>
+        <select id="workerSelect" required>
+            <!-- Filled dynamically from accepted requests -->
+        </select><br><br>
+        <textarea id="taskMessage" placeholder="Enter task message" rows="3" style="width:90%;" required></textarea><br>
+        <button type="submit">Assign Task</button>
+    </form>
+
+    <!-- Section 4: Worker Responses -->
+    <h3>Worker Tasks & Responses</h3>
+    <table id="tasksTable">
+        <!-- Filled dynamically by host.js -->
+    </table>
+
+    <!-- Section 5: Table/Chart Display -->
+    <h3>Table / Chart Viewer</h3>
+    <div id="chartContainer" class="chart-container">
+        <!-- Filled dynamically by host.js -->
+    </div>
+
+    <!-- Include host.js -->
+    <script src="host.js"></script>
+    <script>
+        // Display host ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const host_id = urlParams.get('host_id');
+        document.getElementById('hostIdDisplay').textContent = host_id;
+    </script>
+</body>
+</html>
